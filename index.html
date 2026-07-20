@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NYC On Line</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" aria-live="polite">
+      <section class="game-shell" aria-label="NYC On Line game">
+        <img
+          class="scene-layer"
+          src="background.png"
+          alt="pixel art new york city street background"
+        />
+        <img
+          id="buildings"
+          class="scene-layer buildings"
+          src="buildings.png"
+          alt=""
+        />
+        <canvas
+          id="peopleCanvas"
+          class="scene-layer people-canvas"
+          width="360"
+          height="280"
+        ></canvas>
+
+        <div id="welcomeScreen" class="panel welcome-panel">
+          <h1>NYC<br />ON the LINE</h1>
+          <div class="button-row">
+            <button id="playButton" type="button">play</button>
+            <button id="aboutButton" type="button">about</button>
+          </div>
+        </div>
+
+        <div id="messageOverlay" class="message-overlay hidden"></div>
+
+        <form id="guessForm" class="panel guess-panel hidden">
+          <label for="guessInput">How many people are on line?</label>
+          <input
+            id="guessInput"
+            name="guess"
+            type="number"
+            min="0"
+            inputmode="numeric"
+            autocomplete="off"
+            required
+          />
+          <button type="submit">guess</button>
+        </form>
+
+        <div id="aboutPanel" class="panel about-panel hidden">
+          <h2>About</h2>
+          <p>
+            In NYC, it's normal to see a line wrapped around the block for food,
+            bathrooms, pop-ups, or... no reason at all. <br /><br />Can you
+            guess how many people are waiting
+            <a
+              href="https://www.merriam-webster.com/grammar/is-it-on-line-or-in-line"
+              ><strong>on</strong> line</a
+            >?
+          </p>
+          <button id="closeAboutButton" type="button">back</button>
+        </div>
+      </section>
+    </main>
+
+    <p class="watermark">
+      Made by <a href="https://instagram.com/pikacodes">@pikacodes</a>
+    </p>
+
+    <script src="game.js"></script>
+  </body>
+</html>
